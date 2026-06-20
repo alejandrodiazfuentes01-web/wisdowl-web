@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wisdowl — Laboratorio de ideas</title>
+<meta name="description" content="Wisdowl es el laboratorio donde Alejandro diseña, construye y prueba sus propios proyectos: de la importación al hardware al software.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_32.png">
+<link rel="apple-touch-icon" href="assets/favicon_180.png">
+
+<!-- Serif con autoridad (Spectral) + grotesk (Space Grotesk) + mono técnica (Space Mono). Sin Inter/Roboto/Arial/Fraunces -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#F4F1EA;          /* crema */
+    --bg-2:#ECE6D8;        /* hueso para alternar */
+    --ink:#14141C;         /* tinta */
+    --ink-soft:#55555f;
+    --navy:#3463AE;
+    --cyan:#2E9CC4;
+    --line:rgba(20,20,28,.14);
+    --line-soft:rgba(20,20,28,.07);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.65;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+    /* textura sutil de papel técnico */
+    background-image:
+      linear-gradient(var(--line-soft) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+    background-size:46px 46px;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  h1,h2,h3{font-family:'Spectral',Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.06;text-wrap:balance}
+  p{text-wrap:pretty}
+  a{color:inherit}
+  .mono{font-family:'Space Mono',monospace}
+
+  /* etiqueta mono de laboratorio */
+  .label{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy)}
+  .idx{font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.1em;color:var(--cyan)}
+  /* trazo de marca navy→cian */
+  .stroke{height:2px;background:linear-gradient(90deg,var(--navy),var(--cyan));border:none}
+
+  /* NAVBAR */
+  header{position:sticky;top:0;z-index:50;background:rgba(244,241,234,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:'Spectral',serif;font-weight:600;font-size:22px;text-decoration:none;color:var(--ink)}
+  .brand svg{width:24px;height:28px;display:block}
+  .nav-links{display:flex;gap:6px;align-items:center}
+  .nav-links a{font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.04em;color:var(--ink-soft);text-decoration:none;padding:8px 14px;transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a .n{color:var(--cyan);margin-right:6px}
+  @media(max-width:760px){.nav-links{display:none}}
+
+  /* HERO asimétrico con búho a sangre */
+  .hero{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;align-items:stretch;min-height:clamp(520px,76vh,760px)}
+  .hero-left{padding:80px 28px 80px;display:flex;flex-direction:column;justify-content:center;max-width:760px;margin-left:auto;width:100%}
+  .hero-left .wrap-in{max-width:640px;margin-left:auto;padding-right:40px}
+  .hero .meta{display:flex;gap:18px;align-items:center;margin-bottom:30px;flex-wrap:wrap}
+  .hero h1{font-size:clamp(44px,7vw,92px);margin:0}
+  .hero h1 em{font-style:italic;color:var(--navy)}
+  .hero p{font-size:clamp(17px,1.6vw,20px);color:var(--ink-soft);margin:30px 0 38px;max-width:50ch}
+  .hero-right{position:relative;border-left:1px solid var(--line);background:var(--bg-2)}
+  .hero-right .owl{position:absolute;right:-12%;top:50%;transform:translateY(-50%);width:115%;opacity:.92}
+  .hero-right .tag{position:absolute;left:24px;bottom:24px;max-width:200px}
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-right{display:none}
+    .hero-left .wrap-in{padding-right:0;margin-left:0}
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 28px;
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;text-decoration:none;
+    border:1.5px solid var(--ink);color:var(--ink);background:transparent;transition:all .22s;
+  }
+  .btn:hover{background:var(--ink);color:var(--bg);transform:translateY(-2px)}
+  .btn svg{width:18px;height:18px;transition:transform .22s}
+  .btn:hover svg{transform:translate(3px,-3px)}
+
+  /* SECCIONES */
+  section{padding:96px 0;border-bottom:1px solid var(--line)}
+  .alt{background:var(--bg-2)}
+  .sec-head{display:flex;gap:18px;align-items:baseline;margin-bottom:54px}
+  .sec-head .num{font-family:'Space Mono',monospace;font-size:14px;color:var(--cyan);padding-top:8px}
+  .sec-head h2{font-size:clamp(32px,4.4vw,52px);margin:0}
+  .sec-head .sub{color:var(--ink-soft);font-size:17px;margin-top:12px;max-width:54ch}
+
+  /* SOBRE */
+  .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+  .about .mark{position:relative;aspect-ratio:1;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center}
+  .about .mark svg{width:44%;height:44%}
+  .about .mark .corner{position:absolute;top:12px;left:14px}
+  .about p{color:var(--ink-soft);font-size:17.5px;margin-top:20px}
+  .about strong{color:var(--ink);font-weight:600}
+  @media(max-width:760px){.about{grid-template-columns:1fr;gap:34px}.about .mark{max-width:260px}}
+
+  /* PROYECTOS como registro de laboratorio */
+  .ledger{border-top:1px solid var(--line)}
+  .row{
+    display:grid;grid-template-columns:90px 1fr auto;gap:28px;align-items:center;
+    padding:30px 12px;border-bottom:1px solid var(--line);position:relative;
+    text-decoration:none;color:inherit;transition:background .25s,padding .25s;
+  }
+  .row:hover{background:var(--bg);padding-left:24px}
+  .row .rnum{font-family:'Space Mono',monospace;font-size:clamp(26px,4vw,40px);color:var(--line);transition:color .25s}
+  .row:hover .rnum{color:transparent;background:linear-gradient(120deg,var(--navy),var(--cyan));-webkit-background-clip:text;background-clip:text}
+  .row .body h3{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px}
+  .row .body p{color:var(--ink-soft);font-size:15.5px;max-width:60ch}
+  .row .right{display:flex;align-items:center;gap:22px}
+  .chip{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;white-space:nowrap;border:1px solid}
+  .chip.prod{color:#2f7d52;border-color:rgba(47,125,82,.45)}
+  .chip.dev{color:var(--cyan);border-color:rgba(46,156,196,.5)}
+  .chip.plan{color:var(--navy);border-color:rgba(52,99,174,.45)}
+  .row .arrow{width:22px;height:22px;color:var(--ink-soft);opacity:0;transform:translateX(-6px);transition:all .25s}
+  .row[href]:hover .arrow{opacity:1;transform:translateX(0);color:var(--navy)}
+  @media(max-width:680px){.row{grid-template-columns:54px 1fr;gap:16px}.row .right{grid-column:2;justify-content:flex-start;margin-top:6px}}
+
+  /* CREDENCIALES */
+  .creds{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0;border-left:1px solid var(--line);border-top:1px solid var(--line)}
+  .cred{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:8px;min-height:190px;background:var(--bg);transition:background .2s}
+  .cred:hover{background:var(--bg-2)}
+  .cred .top{display:flex;justify-content:space-between;align-items:flex-start}
+  .cred .ico{width:30px;height:30px;color:var(--navy)}
+  .cred h3{font-size:18px;margin-top:auto}
+  .cred p{color:var(--ink-soft);font-size:13.5px}
+
+  /* CONTACTO / FOOTER */
+  footer{padding:90px 0 46px}
+  .foot-top{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;margin-bottom:64px}
+  .foot-top .owl{width:80px;height:94px}
+  .foot-top h2{font-size:clamp(30px,4.4vw,52px)}
+  .foot-top p{color:var(--ink-soft);max-width:48ch;margin:14px 0 26px}
+  .foot-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;padding-top:28px;border-top:1px solid var(--line)}
+  .foot-bottom .brand{font-size:18px}
+  .foot-links{display:flex;gap:8px;flex-wrap:wrap}
+  .foot-links a{font-family:'Space Mono',monospace;font-size:13px;color:var(--ink-soft);text-decoration:none;padding:6px 12px;transition:color .2s}
+  .foot-links a:hover{color:var(--navy)}
+  .copy{font-family:'Space Mono',monospace;color:var(--ink-soft);font-size:12px}
+  @media(max-width:560px){.foot-top{grid-template-columns:1fr;gap:20px}}
+</style>
+</head>
+<body>
+
+<!-- Símbolo Wisdowl reutilizable (claro: pico en tinta) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="owl" viewBox="0 0 128 150">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="14,14 50,48 64,136" stroke="#3463AE" stroke-width="12"/>
+      <polyline points="64,136 78,48 114,14" stroke="#2E9CC4" stroke-width="12"/>
+    </g>
+    <polygon points="55,20 73,20 64,36" fill="#14141C"/>
+  </symbol>
+</defs></svg>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#"><svg><use href="#owl"/></svg>Wisdowl</a>
+      <div class="nav-links">
+        <a href="#sobre"><span class="n">01</span>Sobre</a>
+        <a href="#proyectos"><span class="n">02</span>Proyectos</a>
+        <a href="#credenciales"><span class="n">03</span>Credenciales</a>
+        <a href="#contacto"><span class="n">04</span>Contacto</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="wrap-in">
+          <div class="meta">
+            <span class="label">Wisdowl</span>
+            <hr class="stroke" style="width:54px">
+            <span class="label" style="color:var(--ink-soft)">Laboratorio de ideas · Est. 2026</span>
+          </div>
+          <h1>Las ideas no se cuentan.<br><em>Se construyen.</em></h1>
+          <p>El taller donde diseño, construyo y pruebo mis propios proyectos — de la importación al hardware al software. Sin rondas, sin permisos: hecho en casa, con cabeza.</p>
+          <a class="btn" href="#proyectos">Ver lo que hay en marcha
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <svg class="owl"><use href="#owl"/></svg>
+        <span class="tag label mono" style="color:var(--ink-soft)">// un fundador,<br>muchas ideas a la vez</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">01</span>
+        <div><h2>Quién hay detrás</h2><p class="sub">Detrás de las marcas hay una persona, no una agencia.</p></div>
+      </div>
+      <div class="about">
+        <div class="mark">
+          <span class="corner label mono" style="color:var(--ink-soft)">[ wisdowl ]</span>
+          <svg><use href="#owl"/></svg>
+        </div>
+        <div>
+          <p>Soy <strong>Alejandro</strong>, fundador de Wisdowl. No me caso con un solo sector: lo que me mueve es coger una idea y llevarla de cero a algo real, sea una marca de importación, un cacharro electrónico o una app web.</p>
+          <p>Wisdowl es el paraguas que reúne todo eso. Cada proyecto es <strong>100% propio y bootstrapped</strong>: lo pienso, lo construyo y lo opero yo. Si estás aquí es porque has tocado una de mis marcas — y esto es la prueba de que detrás hay alguien serio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">02</span>
+        <div><h2>Proyectos en marcha</h2><p class="sub">Cosas reales en distintas fases, del primer prototipo al producto en producción. Estado honesto, sin maquillaje.</p></div>
+      </div>
+      <div class="ledger">
+
+        <a class="row" href="https://comolaseda.wisdowl.com" target="_blank" rel="noopener">
+          <span class="rnum">01</span>
+          <div class="body">
+            <h3>Como la Seda</h3>
+            <p>Importación white-label desde China: regalos de empresa y merchandising personalizado para negocios. Marca propia, catálogo y campañas.</p>
+          </div>
+          <div class="right">
+            <span class="chip prod">En producción</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </div>
+        </a>
+
+        <div class="row">
+          <span class="rnum">02</span>
+          <div class="body">
+            <h3>GymBro</h3>
+            <p>Wearable propio (ESP32-C3 + IMU) que cuenta tus repeticiones de gimnasio a partir del movimiento. Hardware validado, app en camino.</p>
+          </div>
+          <div class="right"><span class="chip dev">En desarrollo</span></div>
+        </div>
+
+        <div class="row">
+          <span class="rnum">03</span>
+          <div class="body">
+            <h3>Deck Validator</h3>
+            <p>App web que valida mazos de juegos de cartas (TCG) y recomienda mejoras con IA. Pensada para jugadores y tiendas.</p>
+          </div>
+          <div class="right"><span class="chip plan">En diseño</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENCIALES -->
+  <!-- ⚠️ ALEX: rellena estas tarjetas con tus certificados/formación REALES. Son placeholders. -->
+  <section id="credenciales" class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">03</span>
+        <div><h2>Formación y credenciales</h2><p class="sub">Lo que hay detrás de los proyectos, también sobre el papel.</p></div>
+      </div>
+      <div class="creds">
+        <div class="cred">
+          <div class="top">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            <span class="idx">01</span>
+          </div>
+          <h3>[Tu certificación aquí]</h3>
+          <p>Entidad emisora · Año. Sustituye por una credencial real.</p>
+        </div>
+        <div class="cred">
+          <div class="top">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            <span class="idx">02</span>
+          </div>
+          <h3>[Tu certificación aquí]</h3>
+          <p>Entidad emisora · Año. Sustituye por una credencial real.</p>
+        </div>
+        <div class="cred">
+          <div class="top">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            <span class="idx">03</span>
+          </div>
+          <h3>[Tu certificación aquí]</h3>
+          <p>Entidad emisora · Año. Sustituye por una credencial real.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- CONTACTO / FOOTER -->
+<footer id="contacto">
+  <div class="wrap">
+    <div class="foot-top">
+      <svg class="owl"><use href="#owl"/></svg>
+      <div>
+        <span class="num idx">04 / Contacto</span>
+        <h2>¿Hablamos?</h2>
+        <!-- ⚠️ ALEX: confirma el email y pon tus redes reales -->
+        <p>Si quieres saber más de Wisdowl o de cualquiera de los proyectos, escríbeme.</p>
+        <a class="btn" href="mailto:hola@wisdowl.com">hola@wisdowl.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <a class="brand" href="#"><svg style="width:22px;height:26px"><use href="#owl"/></svg>Wisdowl</a>
+      <div class="foot-links">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="https://comolaseda.wisdowl.com" target="_blank" rel="noopener">Como la Seda ↗</a>
+        <a href="#">LinkedIn ↗</a>
+      </div>
+      <span class="copy">© 2026 Wisdowl · Hecho en casa, con cabeza.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
